@@ -1,0 +1,3 @@
+{
+  "bundle_path": "C:\\Users\\Yuvraj\\Desktop\\tfgen\\output\\image4\\terraform_bundle.zip"
+}

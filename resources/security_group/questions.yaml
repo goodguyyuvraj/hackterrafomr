@@ -1,0 +1,15 @@
+resource: aws_security_group
+tf_type: aws_security_group
+
+questions:
+  - attr: ingress_from_port
+    pillar: ACCESS
+    question: "Inbound port to allow? (e.g. 443 for HTTPS, 80 for HTTP, 22 for SSH, 3306 for MySQL)"
+
+  - attr: ingress_cidr_blocks
+    pillar: ACCESS
+    question: "Inbound CIDR to allow traffic from? (e.g. 0.0.0.0/0=all, 10.0.0.0/8=VPC-only)"
+
+  - attr: egress_cidr_blocks
+    pillar: ACCESS
+    question: "Outbound CIDR to allow traffic to? (0.0.0.0/0 allows all outbound — most common)"

@@ -1,0 +1,11 @@
+resource: aws_vpc
+tf_type: aws_vpc
+
+questions:
+  - attr: cidr_block
+    pillar: ACCESS
+    question: "VPC CIDR block? (e.g. 10.0.0.0/16 gives 65,536 IPs — recommended for production)"
+
+  - attr: enable_dns_hostnames
+    pillar: TYPE
+    question: "Enable DNS hostnames in the VPC? (true/false) — required for EKS and many services"

@@ -1,0 +1,23 @@
+resource: aws_db_instance
+tf_type: aws_db_instance
+
+questions:
+  - attr: engine
+    pillar: TYPE
+    question: "Database engine? (mysql / postgres / mariadb / oracle-se2 / sqlserver-ex)"
+
+  - attr: engine_version
+    pillar: TYPE
+    question: "Database engine version? (e.g. 8.0 for MySQL, 15.3 for PostgreSQL)"
+
+  - attr: instance_class
+    pillar: TYPE
+    question: "RDS instance class? (e.g. db.t3.micro, db.t3.medium, db.m5.large)"
+
+  - attr: allocated_storage
+    pillar: TYPE
+    question: "Allocated storage in GB? (e.g. 20, 100, 500)"
+
+  - attr: username
+    pillar: PERMISSIONS
+    question: "Master database username? (e.g. admin, dbuser)"

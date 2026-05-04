@@ -1,0 +1,14 @@
+{
+  "files_generated": [
+    "main.tf",
+    "variables.tf",
+    "outputs.tf",
+    "locals.tf",
+    "providers.tf",
+    "data.tf",
+    "backend.tf",
+    "terraform.tfvars",
+    "README.md"
+  ],
+  "error": ""
+}

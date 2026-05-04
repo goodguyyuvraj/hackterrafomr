@@ -1,0 +1,16 @@
+resource: aws_s3_bucket
+tf_type: aws_s3_bucket
+
+# Defaults applied when the user does not answer the questions.
+# All public-access blocks are enforced by default (security baseline).
+defaults:
+  versioning_enabled: "true"
+  cors_rule: "none"
+  bucket_policy: "none"
+  acl: "private"
+  block_public_acls: "true"
+  block_public_policy: "true"
+  ignore_public_acls: "true"
+  restrict_public_buckets: "true"
+  sse_algorithm: "AES256"
+  force_destroy: "false"

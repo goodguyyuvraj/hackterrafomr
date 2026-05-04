@@ -1,0 +1,11 @@
+{
+  "final_decision": "WARN",
+  "files_improved": [
+    "main.tf",
+    "backend.tf"
+  ],
+  "changes_count": 2,
+  "unfixable_count": 0,
+  "python_patches": [],
+  "llm_error": ""
+}

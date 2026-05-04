@@ -1,0 +1,23 @@
+resource: aws_lambda_function
+tf_type: aws_lambda_function
+
+questions:
+  - attr: runtime
+    pillar: TYPE
+    question: "Lambda runtime? (python3.11 / python3.12 / nodejs20.x / java21 / go1.x / dotnet8)"
+
+  - attr: memory_size
+    pillar: TYPE
+    question: "Lambda memory in MB? (128 / 256 / 512 / 1024 / 2048) — more memory = more CPU"
+
+  - attr: timeout
+    pillar: TYPE
+    question: "Lambda timeout in seconds? (max 900) — e.g. 30 for short tasks, 300 for long processing"
+
+  - attr: handler
+    pillar: TYPE
+    question: "Lambda handler? (e.g. main.handler for Python, index.handler for Node.js)"
+
+  - attr: role
+    pillar: PERMISSIONS
+    question: "IAM role ARN for this Lambda function? (must allow lambda.amazonaws.com to assume it)"

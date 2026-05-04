@@ -1,0 +1,4 @@
+{
+  "decision": "FAIL",
+  "finding_count": 5
+}

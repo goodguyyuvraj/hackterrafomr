@@ -1,0 +1,9 @@
+resource: aws_lb
+tf_type: aws_lb
+
+# Defaults applied when the user does not answer the questions.
+defaults:
+  load_balancer_type: "application"
+  internal: "false"
+  enable_deletion_protection: "true"
+  drop_invalid_header_fields: "true"

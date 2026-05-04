@@ -1,0 +1,10 @@
+resource: aws_cloudfront_distribution
+tf_type: aws_cloudfront_distribution
+
+# Defaults applied when the user does not answer the questions.
+defaults:
+  price_class: "PriceClass_100"
+  origin_protocol_policy: "https-only"
+  viewer_protocol_policy: "redirect-to-https"
+  minimum_protocol_version: "TLSv1.2_2021"
+  enabled: "true"

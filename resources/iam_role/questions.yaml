@@ -1,0 +1,15 @@
+resource: aws_iam_role
+tf_type: aws_iam_role
+
+questions:
+  - attr: trusted_service
+    pillar: PERMISSIONS
+    question: "Which AWS service should be allowed to assume this IAM role? (e.g. ec2.amazonaws.com / lambda.amazonaws.com / eks.amazonaws.com)"
+
+  - attr: managed_policy_arns
+    pillar: PERMISSIONS
+    question: "AWS managed policy ARNs to attach? (e.g. arn:aws:iam::aws:policy/AmazonS3ReadOnlyAccess — separate multiple with comma)"
+
+  - attr: max_session_duration
+    pillar: PERMISSIONS
+    question: "Maximum session duration in seconds? (3600=1h, 7200=2h, max 43200=12h)"

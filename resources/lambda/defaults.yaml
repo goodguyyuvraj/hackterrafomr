@@ -1,0 +1,10 @@
+resource: aws_lambda_function
+tf_type: aws_lambda_function
+
+# Defaults applied when the user does not answer the questions.
+defaults:
+  runtime: "python3.11"
+  memory_size: "128"
+  timeout: "30"
+  handler: "main.handler"
+  filename: "function.zip"

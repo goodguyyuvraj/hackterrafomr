@@ -1,0 +1,15 @@
+resource: aws_lb
+tf_type: aws_lb
+
+questions:
+  - attr: load_balancer_type
+    pillar: TYPE
+    question: "Load balancer type? (application / network / gateway) — 'application' for HTTP/HTTPS traffic"
+
+  - attr: internal
+    pillar: ACCESS
+    question: "Should this load balancer be internal (private) or internet-facing? (true=internal / false=internet-facing)"
+
+  - attr: subnets
+    pillar: ACCESS
+    question: "Which subnet IDs should the ALB be placed in? (e.g. subnet-abc123,subnet-def456) — must span 2+ AZs"

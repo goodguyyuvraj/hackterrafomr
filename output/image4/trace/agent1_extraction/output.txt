@@ -1,0 +1,149 @@
+{
+  "confidence": 0.95,
+  "nodes": [
+    {
+      "label": "aurora-global-primary",
+      "provider": "aws",
+      "type_hint": "RDS",
+      "connects_to": [
+        "lambda-primary"
+      ],
+      "attrs": {
+        "role": "primary",
+        "replication": "global"
+      }
+    },
+    {
+      "label": "dynamodb-global-primary",
+      "provider": "aws",
+      "type_hint": "DynamoDB",
+      "connects_to": [
+        "lambda-primary"
+      ],
+      "attrs": {
+        "replication": "global"
+      }
+    },
+    {
+      "label": "lambda-primary",
+      "provider": "aws",
+      "type_hint": "Lambda",
+      "connects_to": [
+        "api-gateway-primary"
+      ],
+      "attrs": {
+        "runtime": "UNKNOWN"
+      }
+    },
+    {
+      "label": "api-gateway-primary",
+      "provider": "aws",
+      "type_hint": "API Gateway",
+      "connects_to": [
+        "s3-primary",
+        "cloudfront-primary"
+      ],
+      "attrs": {
+        "protocol": "HTTPS"
+      }
+    },
+    {
+      "label": "s3-primary",
+      "provider": "aws",
+      "type_hint": "S3",
+      "connects_to": [],
+      "attrs": {
+        "storage": "object"
+      }
+    },
+    {
+      "label": "cloudfront-primary",
+      "provider": "aws",
+      "type_hint": "CloudFront",
+      "connects_to": [],
+      "attrs": {
+        "distribution": "global"
+      }
+    },
+    {
+      "label": "aurora-global-secondary",
+      "provider": "aws",
+      "type_hint": "RDS",
+      "connects_to": [
+        "lambda-secondary"
+      ],
+      "attrs": {
+        "role": "secondary",
+        "replication": "global"
+      }
+    },
+    {
+      "label": "dynamodb-global-secondary",
+      "provider": "aws",
+      "type_hint": "DynamoDB",
+      "connects_to": [
+        "lambda-secondary"
+      ],
+      "attrs": {
+        "replication": "global"
+      }
+    },
+    {
+      "label": "lambda-secondary",
+      "provider": "aws",
+      "type_hint": "Lambda",
+      "connects_to": [
+        "api-gateway-secondary"
+      ],
+      "attrs": {
+        "runtime": "UNKNOWN"
+      }
+    },
+    {
+      "label": "api-gateway-secondary",
+      "provider": "aws",
+      "type_hint": "API Gateway",
+      "connects_to": [
+        "s3-secondary",
+        "cloudfront-secondary"
+      ],
+      "attrs": {
+        "protocol": "HTTPS"
+      }
+    },
+    {
+      "label": "s3-secondary",
+      "provider": "aws",
+      "type_hint": "S3",
+      "connects_to": [],
+      "attrs": {
+        "storage": "object"
+      }
+    },
+    {
+      "label": "cloudfront-secondary",
+      "provider": "aws",
+      "type_hint": "CloudFront",
+      "connects_to": [],
+      "attrs": {
+        "distribution": "global"
+      }
+    },
+    {
+      "label": "route-53-latency-routing",
+      "provider": "aws",
+      "type_hint": "Route53",
+      "connects_to": [
+        "cloudfront-primary",
+        "cloudfront-secondary"
+      ],
+      "attrs": {
+        "routing-policy": "latency"
+      }
+    }
+  ],
+  "providers": [
+    "aws"
+  ],
+  "error": ""
+}

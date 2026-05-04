@@ -1,0 +1,14 @@
+resource: aws_security_group
+tf_type: aws_security_group
+
+# Defaults applied when the user does not answer the questions.
+# Default allows HTTPS in, all traffic out — a safe starting point.
+defaults:
+  ingress_from_port: "443"
+  ingress_to_port: "443"
+  ingress_protocol: "tcp"
+  ingress_cidr_blocks: "0.0.0.0/0"
+  egress_cidr_blocks: "0.0.0.0/0"
+  egress_from_port: "0"
+  egress_to_port: "0"
+  egress_protocol: "-1"

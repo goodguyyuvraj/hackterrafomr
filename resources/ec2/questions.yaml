@@ -1,0 +1,19 @@
+resource: aws_instance
+tf_type: aws_instance
+
+questions:
+  - attr: instance_type
+    pillar: TYPE
+    question: "EC2 instance type? (e.g. t3.micro, t3.medium, m5.large) — t3.micro is free-tier eligible"
+
+  - attr: ami
+    pillar: TYPE
+    question: "AMI ID for this EC2 instance? (e.g. ami-0c55b159cbfafe1f0 for Amazon Linux 2 in us-east-1)"
+
+  - attr: associate_public_ip_address
+    pillar: ACCESS
+    question: "Should this EC2 instance have a public IP? (true/false) — use false if behind a load balancer"
+
+  - attr: iam_instance_profile
+    pillar: PERMISSIONS
+    question: "IAM instance profile name to attach to this EC2? (leave blank for none)"

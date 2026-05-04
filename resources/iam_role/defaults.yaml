@@ -1,0 +1,8 @@
+resource: aws_iam_role
+tf_type: aws_iam_role
+
+# Defaults applied when the user does not answer the questions.
+# Session duration capped at 1 hour (3600s) as a security baseline.
+defaults:
+  trusted_service: "ec2.amazonaws.com"
+  max_session_duration: "3600"

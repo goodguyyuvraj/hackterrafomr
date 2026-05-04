@@ -1,0 +1,15 @@
+resource: aws_cloudfront_distribution
+tf_type: aws_cloudfront_distribution
+
+questions:
+  - attr: price_class
+    pillar: TYPE
+    question: "CloudFront price class? (PriceClass_100=US+EU only / PriceClass_200=+Asia / PriceClass_All=global)"
+
+  - attr: origin_protocol_policy
+    pillar: ACCESS
+    question: "Origin protocol policy? (https-only / http-only / match-viewer) — https-only is required for security"
+
+  - attr: minimum_protocol_version
+    pillar: ACCESS
+    question: "Minimum TLS version? (TLSv1.2_2021 recommended, TLSv1.2_2019 also acceptable)"

@@ -1,0 +1,8 @@
+resource: aws_eks_cluster
+tf_type: aws_eks_cluster
+
+# Defaults applied when the user does not answer the questions.
+defaults:
+  version: "1.29"
+  endpoint_private_access: "true"
+  endpoint_public_access: "false"

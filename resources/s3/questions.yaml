@@ -1,0 +1,15 @@
+resource: aws_s3_bucket
+tf_type: aws_s3_bucket
+
+questions:
+  - attr: versioning_enabled
+    pillar: TYPE
+    question: "Enable versioning on this S3 bucket? (true/false) — protects against accidental deletes"
+
+  - attr: cors_rule
+    pillar: ACCESS
+    question: "Does this S3 bucket need CORS rules for browser access? (yes/no)"
+
+  - attr: bucket_policy
+    pillar: PERMISSIONS
+    question: "What access policy should this bucket have? (none / read-only / write-only / read-write)"

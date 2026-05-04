@@ -1,0 +1,14 @@
+resource: aws_instance
+tf_type: aws_instance
+
+# Defaults applied when the user does not answer the questions.
+# IMDSv2 (metadata_http_tokens=required) is enforced as a security baseline.
+defaults:
+  instance_type: "t3.micro"
+  ami: "ami-0c55b159cbfafe1f0"
+  associate_public_ip_address: "false"
+  monitoring: "true"
+  ebs_optimized: "true"
+  root_block_device_encrypted: "true"
+  metadata_http_tokens: "required"
+  metadata_http_endpoint: "enabled"

@@ -1,0 +1,19 @@
+resource: aws_eks_cluster
+tf_type: aws_eks_cluster
+
+questions:
+  - attr: version
+    pillar: TYPE
+    question: "Kubernetes version for EKS? (e.g. 1.28, 1.29, 1.30) — use latest stable"
+
+  - attr: endpoint_private_access
+    pillar: ACCESS
+    question: "Enable private API server endpoint? (true/false) — true restricts access to within VPC"
+
+  - attr: endpoint_public_access
+    pillar: ACCESS
+    question: "Enable public API server endpoint? (true/false) — false means cluster only reachable from VPC"
+
+  - attr: role_arn
+    pillar: PERMISSIONS
+    question: "IAM role ARN for the EKS cluster control plane? (must have AmazonEKSClusterPolicy)"

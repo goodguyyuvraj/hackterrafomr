@@ -1,0 +1,8 @@
+resource: aws_vpc
+tf_type: aws_vpc
+
+# Defaults applied when the user does not answer the questions.
+defaults:
+  cidr_block: "10.0.0.0/16"
+  enable_dns_hostnames: "true"
+  enable_dns_support: "true"
